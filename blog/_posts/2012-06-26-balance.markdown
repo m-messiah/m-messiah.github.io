@@ -12,6 +12,7 @@ excerpt: Решение задачи о балансе скобок на JAVA
 categories: Java
 tags: []
 comments: true
+redirect_from: "/java/2012/06/26/balance.html"
 ---
 
 ```java

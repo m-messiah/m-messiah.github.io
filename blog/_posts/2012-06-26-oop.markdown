@@ -12,6 +12,7 @@ date: 2012-06-26 22:37:12.000000000 +06:00
 categories: Perl
 tags: []
 comments: true
+redirect_from: "/perl/2012/06/26/oop.html"
 ---
 
 # ООП в Perl #

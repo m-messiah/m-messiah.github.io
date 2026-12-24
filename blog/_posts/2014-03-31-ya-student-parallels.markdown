@@ -11,6 +11,7 @@ date: 2014-03-31 20:00:00 +06:00
 categories: algorithms yandex
 tags: []
 comments: true
+redirect_from: "/algorithms/yandex/2014/03/31/ya-student-parallels.html"
 ---
 
 # Я.Студент: Параллельные вычисления #

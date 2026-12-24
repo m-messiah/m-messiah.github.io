@@ -12,6 +12,7 @@ excerpt: "<h1>Задачи с зачёта по Perl</h1><ol><li>Поиск сл
 categories: Perl
 tags: []
 comments: true
+redirect_from: "/perl/2012/06/26/exam.html"
 ---
 
 # Несколько задачек с зачёта #

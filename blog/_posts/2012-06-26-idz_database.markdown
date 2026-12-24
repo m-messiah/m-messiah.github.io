@@ -12,6 +12,7 @@ date: 2012-06-26 23:55:38.000000000 +06:00
 categories: SQL
 tags: []
 comments: true
+redirect_from: "/sql/2012/06/26/idz_database.html"
 ---
 Создание и заполнение базы
 

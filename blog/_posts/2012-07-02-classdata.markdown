@@ -12,6 +12,7 @@ date: 2012-07-02 11:52:57.000000000 +06:00
 categories: cpp
 tags: []
 comments: true
+redirect_from: "/cpp/2012/07/02/classdata.html"
 ---
 
 ```cpp

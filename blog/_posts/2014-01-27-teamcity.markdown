@@ -11,6 +11,7 @@ date: 2014-01-27 15:00:00 +06:00
 categories: algorithms
 tags: [msbuild,csharp,teamcity]
 comments: true
+redirect_from: "/algorithms/2014/01/27/teamcity.html"
 ---
 
 # TeamCity deploy #

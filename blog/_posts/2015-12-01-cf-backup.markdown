@@ -12,6 +12,7 @@ date: 2015-12-01 17:30:00 +03:00
 categories: python web network
 tags: []
 comments: true
+redirect_from: "/python/web/network/2015/12/01/cf-backup.html"
 ---
 
 CloudFlare хорош всем: и удобный интерфейс управления DNS, и кеширование сайтов, и даже защита от DDOS и проверки версии браузера.

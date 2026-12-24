@@ -11,6 +11,7 @@ date: 2014-04-16 18:00:00 +06:00
 categories: algorithms yandex
 tags: []
 comments: true
+redirect_from: "/algorithms/yandex/2014/04/16/ya-student-async.html"
 ---
 
 # Я.Студент: Асинхронность и параллелизм #

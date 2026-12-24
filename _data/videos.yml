@@ -1,5 +1,7 @@
-# YouTube videos embedded on the homepage (16:9 responsive iframes, lazy-loaded).
+# YouTube videos shown on /videos/ (16:9 cards, inline embed on click).
+# Optional `title:` overrides the auto-fetched YouTube title.
 - id: zNqkNsDFiCU
+  title: Iceland
 - id: 6xJ_rzY1FSg
 - id: jrJFg1Z05UQ
 - id: UswashO2sWY

@@ -12,6 +12,7 @@ date: 2012-07-02 11:36:01.000000000 +06:00
 categories: cpp
 tags: []
 comments: true
+redirect_from: "/cpp/2012/07/02/square_equations.html"
 ---
 
 ```cpp

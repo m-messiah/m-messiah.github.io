@@ -11,6 +11,7 @@ date: 2013-09-13 15:52:03.000000000 +06:00
 categories: ROT
 tags: []
 comments: true
+redirect_from: "/rot/2013/09/13/hadoop-mapreduce.html"
 ---
 
 Задачка из курса Распределённых Объектных технологий.

@@ -12,6 +12,7 @@ date: 2012-07-02 11:51:33.000000000 +06:00
 categories: cpp
 tags: []
 comments: true
+redirect_from: "/cpp/2012/07/02/perfect_numbers.html"
 ---
 
 ```cpp

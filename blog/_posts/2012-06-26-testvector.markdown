@@ -11,6 +11,7 @@ date: 2012-06-26 21:47:33.000000000 +06:00
 categories: Java
 tags: []
 comments: true
+redirect_from: "/java/2012/06/26/testvector.html"
 ---
 
 ```java

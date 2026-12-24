@@ -12,6 +12,7 @@ excerpt: Устранение дублирующихся букв с помощ�
 categories: Perl
 tags: []
 comments: true
+redirect_from: "/perl/2012/06/26/doubles.html"
 ---
 
 ```perl

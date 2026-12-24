@@ -11,6 +11,7 @@ date: 2013-09-13 13:56:50.000000000 +06:00
 categories: ROT
 tags: []
 comments: true
+redirect_from: "/rot/2013/09/13/xmlrpc.html"
 ---
 Задачка из курса Распределённых Объектных технологий.
 
