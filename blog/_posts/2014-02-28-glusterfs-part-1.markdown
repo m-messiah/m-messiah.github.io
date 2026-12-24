@@ -11,6 +11,7 @@ date: 2014-02-28 16:00:00 +06:00
 categories: network
 tags: []
 comments: true
+redirect_from: "/network/2014/02/28/glusterfs-part-1.html"
 ---
 
 # Возможности кеширования в GlusterFS #

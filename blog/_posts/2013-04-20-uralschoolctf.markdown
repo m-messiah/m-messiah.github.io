@@ -10,6 +10,7 @@ author_url: https://github.com/m-messiah
 date: 2013-04-20 15:00:00 +06:00
 categories: ctf
 comments: true
+redirect_from: "/ctf/2013/04/20/uralschoolctf.html"
 ---
 
 <img width="700" src="http://qctf.ru/static/school-2013.png" alt="image"/>

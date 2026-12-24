@@ -37,12 +37,13 @@
         </div>
         <div class="video-grid">
           {% for video in site.data.videos %}
-          <div class="video-card" data-yt-id="{{ video.id }}">
-            <a class="video-trigger" href="https://www.youtube.com/watch?v={{ video.id }}" aria-label="Play video on YouTube">
+          {% assign vtitle = video.title | default: '' %}
+          <figure class="video-card" data-yt-id="{{ video.id }}"{% if vtitle != '' %} data-yt-title="{{ vtitle | escape }}"{% endif %}>
+            <a class="video-trigger" href="https://www.youtube.com/watch?v={{ video.id }}" aria-label="{% if vtitle != '' %}Play {{ vtitle | escape }} on YouTube{% else %}Play video on YouTube{% endif %}">
               <img
                 src="https://i.ytimg.com/vi/{{ video.id }}/maxresdefault.jpg"
                 data-fallbacks="sddefault.jpg,hqdefault.jpg"
-                alt="YouTube video thumbnail"
+                alt="{% if vtitle != '' %}{{ vtitle | escape }}{% else %}YouTube video{% endif %}"
                 width="1280"
                 height="720"
                 loading="lazy"
@@ -50,8 +51,9 @@
               <span class="video-play" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.02-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg>
               </span>
+              <figcaption class="video-caption">{{ vtitle | escape }}</figcaption>
             </a>
-          </div>
+          </figure>
           {% endfor %}
         </div>
       </section>
@@ -62,12 +64,13 @@
         </div>
         <div class="shorts-grid">
           {% for short in site.data.shorts %}
-          <div class="video-card short-card" data-yt-id="{{ short.id }}">
-            <a class="video-trigger" href="https://www.youtube.com/shorts/{{ short.id }}" aria-label="Play Short on YouTube">
+          {% assign stitle = short.title | default: '' %}
+          <figure class="video-card short-card" data-yt-id="{{ short.id }}"{% if stitle != '' %} data-yt-title="{{ stitle | escape }}"{% endif %}>
+            <a class="video-trigger" href="https://www.youtube.com/shorts/{{ short.id }}" aria-label="{% if stitle != '' %}Play {{ stitle | escape }} on YouTube{% else %}Play Short on YouTube{% endif %}">
               <img
                 src="https://i.ytimg.com/vi/{{ short.id }}/oardefault.jpg"
                 data-fallbacks="hq2.jpg,hqdefault.jpg"
-                alt="YouTube Short thumbnail"
+                alt="{% if stitle != '' %}{{ stitle | escape }}{% else %}YouTube Short{% endif %}"
                 width="405"
                 height="720"
                 loading="lazy"
@@ -75,8 +78,9 @@
               <span class="video-play" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.02-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg>
               </span>
+              <figcaption class="video-caption">{{ stitle | escape }}</figcaption>
             </a>
-          </div>
+          </figure>
           {% endfor %}
         </div>
       </section>
@@ -87,6 +91,24 @@
     document.querySelectorAll('.video-card[data-yt-id]').forEach(function (card) {
       var id = card.getAttribute('data-yt-id');
       var img = card.querySelector('img[data-fallbacks]');
+      var trigger = card.querySelector('.video-trigger');
+      var caption = card.querySelector('.video-caption');
+
+      var applyTitle = function (title) {
+        if (!title) return;
+        card.setAttribute('data-yt-title', title);
+        if (caption) caption.textContent = title;
+        if (img) img.alt = title;
+        if (trigger) trigger.setAttribute('aria-label', 'Play ' + title + ' on YouTube');
+      };
+
+      if (!card.getAttribute('data-yt-title')) {
+        fetch('https://noembed.com/embed?url=https://www.youtube.com/watch?v=' + encodeURIComponent(id))
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) { if (data && data.title) applyTitle(data.title); })
+          .catch(function () {});
+      }
+
       if (img) {
         var fallbacks = img.getAttribute('data-fallbacks').split(',');
         var tryNext = function () {
@@ -99,14 +121,14 @@
         });
         if (img.complete && img.naturalWidth <= 120) tryNext();
       }
-      var trigger = card.querySelector('.video-trigger');
+
       if (!trigger) return;
       trigger.addEventListener('click', function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         e.preventDefault();
         var iframe = document.createElement('iframe');
         iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
-        iframe.title = 'YouTube video player';
+        iframe.title = card.getAttribute('data-yt-title') || 'YouTube video player';
         iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
         iframe.referrerPolicy = 'strict-origin-when-cross-origin';
         iframe.allowFullscreen = true;

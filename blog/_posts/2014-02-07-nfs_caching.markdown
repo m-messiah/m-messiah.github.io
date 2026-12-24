@@ -11,6 +11,7 @@ date: 2014-02-07 15:00:00 +06:00
 categories: network linux
 tags: []
 comments: true
+redirect_from: "/network/linux/2014/02/07/nfs_caching.html"
 ---
 
 Ниже - мой доклад на семинаре о кэшировании в NFS и немного о NFS в целом. В самом конце - презентация, где на диаграммах все несколько понятнее.

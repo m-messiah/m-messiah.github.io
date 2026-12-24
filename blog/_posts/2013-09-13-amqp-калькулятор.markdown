@@ -11,6 +11,7 @@ date: 2013-09-13 16:24:42.000000000 +06:00
 categories: ROT
 tags: []
 comments: true
+redirect_from: "/rot/2013/09/13/amqp-калькулятор.html"
 ---
 Python 2
 Требует работающего AMQP (например RabbitMQ) и библиотеки для работы с AMQP (pika)

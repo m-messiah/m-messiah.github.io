@@ -10,6 +10,7 @@ author_url: https://m-messiah.ru
 categories: python web ctf
 tags: []
 comments: true
+redirect_from: "/python/web/ctf/2016/01/13/mol-write-up.html"
 ---
 
 # Ministry of Love

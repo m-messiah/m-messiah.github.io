@@ -10,6 +10,7 @@ date: 2016-10-12 09:55:00.000000000 +03:00
 categories: linux
 tags: []
 comments: true
+redirect_from: "/linux/2016/10/12/ploop_snapshot.html"
 ---
 
 # Проблема

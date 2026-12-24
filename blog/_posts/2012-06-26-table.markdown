@@ -12,6 +12,7 @@ categories:
 - SQL
 tags: []
 comments: true
+redirect_from: "/sql/2012/06/26/table.html"
 ---
 Создание таблицы SQL
 

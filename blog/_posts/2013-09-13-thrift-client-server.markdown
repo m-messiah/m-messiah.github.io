@@ -11,6 +11,7 @@ date: 2013-09-13 16:30:50.000000000 +06:00
 categories: ROT
 tags: []
 comments: true
+redirect_from: "/rot/2013/09/13/thrift-client-server.html"
 ---
 Client написан на C++, server - на Python. Thrift позволяет вызывать одному субъекты вызывать методы другого.
 <!--more-->
