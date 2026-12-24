@@ -1,1 +1,21 @@
 .highlight{background:#fff}.highlight .err{background-color:#e3d2d2;color:#a61717}.highlight .cp{color:#999;font-weight:700}.highlight .cs{color:#999;font-style:italic;font-weight:700}.highlight .gd{background-color:#fdd;color:#000}.highlight .gd .x{background-color:#faa;color:#000}.highlight .ge{font-style:italic}.highlight .gi{background-color:#dfd;color:#000}.highlight .gi .x{background-color:#afa;color:#000}.highlight .go{color:#888}.highlight .gu{color:#aaa}.highlight .nb{color:#0086B3}.highlight .ni{color:purple}.highlight .nt{color:navy}.highlight .w{color:#bbb}.highlight .sr{color:#009926}.highlight .ss{color:#990073}.highlight .c,.highlight .cm,.highlight .c1{color:#998;font-style:italic}.highlight .k,.highlight .o,.highlight .gs,.highlight .kc,.highlight .kd,.highlight .kp,.highlight .kr,.highlight .ow{font-weight:700}.highlight .gr,.highlight .gt{color:#a00}.highlight .gh,.highlight .bp{color:#999}.highlight .gp,.highlight .nn{color:#555}.highlight .kt,.highlight .nc{color:#458;font-weight:700}.highlight .m,.highlight .mf,.highlight .mh,.highlight .mi,.highlight .mo,.highlight .il{color:#099}.highlight .s,.highlight .sb,.highlight .sc,.highlight .sd,.highlight .s2,.highlight .se,.highlight .sh,.highlight .si,.highlight .sx,.highlight .s1{color:#d14}.highlight .na,.highlight .no,.highlight .nv,.highlight .vc,.highlight .vg,.highlight .vi{color:teal}.highlight .ne,.highlight .nf{color:#900;font-weight:700}
+
+@media (prefers-color-scheme: dark) {
+  .highlight { background: #1c1c1c; color: #d8d8d8; }
+  .highlight .err { background-color: #4a1f1f; color: #ff9e9e; }
+  .highlight .cp, .highlight .cs, .highlight .c, .highlight .cm, .highlight .c1 { color: #8b949e; }
+  .highlight .gd { background-color: #490202; color: #ffdcd7; }
+  .highlight .gd .x { background-color: #67060c; color: #ffdcd7; }
+  .highlight .gi { background-color: #04260f; color: #aff5b4; }
+  .highlight .gi .x { background-color: #033a16; color: #aff5b4; }
+  .highlight .go, .highlight .gu, .highlight .gh, .highlight .bp, .highlight .gp, .highlight .nn { color: #9ea7b3; }
+  .highlight .nb, .highlight .na, .highlight .no, .highlight .nv, .highlight .vc, .highlight .vg, .highlight .vi { color: #79c0ff; }
+  .highlight .ni, .highlight .ss { color: #d2a8ff; }
+  .highlight .nt { color: #7ee787; }
+  .highlight .sr { color: #7ee787; }
+  .highlight .gr, .highlight .gt, .highlight .ne, .highlight .nf { color: #ffa198; }
+  .highlight .kt, .highlight .nc { color: #ffa657; }
+  .highlight .m, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .mo, .highlight .il { color: #79c0ff; }
+  .highlight .s, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .s2, .highlight .se, .highlight .sh, .highlight .si, .highlight .sx, .highlight .s1 { color: #a5d6ff; }
+  .highlight .k, .highlight .kc, .highlight .kd, .highlight .kp, .highlight .kr, .highlight .ow { color: #ff7b72; }
+}
