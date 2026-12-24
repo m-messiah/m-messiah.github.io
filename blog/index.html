@@ -10,7 +10,7 @@ title: Blog
       <span class="date">{{ post.date | date_to_string }}</span> »
       <a href="{{ post.url }}">{{ post.title }}</a>
       <span class="post-categories">
-        {% for cat in post.categories %}<a class="meta" href="/categories/#{{ cat }}">{{ cat }}</a> {% endfor %}
+        {% for cat in post.categories %}<a class="meta" href="/blog/categories/#{{ cat }}">{{ cat }}</a> {% endfor %}
       </span>
     </header>
     {{ post.excerpt }}

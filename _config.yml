@@ -4,9 +4,15 @@ description: "Maxim Muzafarov (m-messiah), London. Old blog, 2012–2016."
 url: "https://m-messiah.cc"
 author: Maxim Muzafarov
 markdown: kramdown
+collections_dir: blog
+permalink: /blog/:categories/:year/:month/:day/:title:output_ext
 excerpt_separator: <!--more-->
 paginate: 7
 paginate_path: "/blog/page:num/"
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
 plugins:
   - jekyll-sitemap
   - jekyll-paginate
