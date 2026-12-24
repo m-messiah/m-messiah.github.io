@@ -5,6 +5,7 @@ url: "https://m-messiah.cc"
 author: Maxim Muzafarov
 markdown: kramdown
 collections_dir: blog
+layouts_dir: blog/_layouts
 permalink: /blog/:categories/:year/:month/:day/:title:output_ext
 excerpt_separator: <!--more-->
 paginate: 7
