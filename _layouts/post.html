@@ -8,7 +8,7 @@ layout: default
       <p class="meta">
         <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date_to_string }}</time>
         {% for cat in page.categories %}
-        · <a href="/categories/#{{ cat }}">{{ cat }}</a>
+        · <a href="/blog/categories/#{{ cat }}">{{ cat }}</a>
         {% endfor %}
       </p>
     </header>

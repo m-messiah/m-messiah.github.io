@@ -32,7 +32,7 @@ jobs:
           site = Path("_site")
           errors = []
 
-          for required in ["index.html", "blog/index.html", "categories/index.html", "videos/index.html", "sitemap.xml"]:
+          for required in ["index.html", "blog/index.html", "blog/categories/index.html", "videos/index.html", "sitemap.xml"]:
               if not (site / required).exists():
                   errors.append(f"Missing required output: {required}")
 
