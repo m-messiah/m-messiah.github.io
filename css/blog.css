@@ -108,6 +108,11 @@ article img {
   height: auto;
 }
 
+article iframe {
+  max-width: 100%;
+  border: 0;
+}
+
 .highlight,
 pre,
 pre.highlight {

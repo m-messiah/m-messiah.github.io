@@ -1,0 +1,73 @@
+name: PR Check
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Build with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Validate built site
+        run: |
+          python3 - <<'PY'
+          import json
+          import re
+          import sys
+          from pathlib import Path
+          from urllib.parse import unquote
+
+          site = Path("_site")
+          errors = []
+
+          for required in ["index.html", "blog/index.html", "categories/index.html", "videos/index.html", "sitemap.xml"]:
+              if not (site / required).exists():
+                  errors.append(f"Missing required output: {required}")
+
+          html_files = sorted(site.rglob("*.html"))
+          for f in html_files:
+              rel = str(f.relative_to(site))
+              text = f.read_text(errors="replace")
+
+              for line in text.splitlines():
+                  if 'name="description"' in line and line.count('"') != 4:
+                      errors.append(f"{rel}: unescaped quotes in meta description: {line.strip()[:120]}")
+                  if 'property="og:title"' in line and line.count('"') != 4:
+                      errors.append(f"{rel}: unescaped quotes in og:title: {line.strip()[:120]}")
+
+              for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
+                  try:
+                      json.loads(m.group(1))
+                  except Exception as exc:
+                      errors.append(f"{rel}: invalid JSON-LD: {exc}")
+
+              for m in re.finditer(r'(?:href|src)="(/[^"#?]*)(?:\?[^"#]*)?(?:#([^"]*))?"', text):
+                  path_part = unquote(m.group(1))
+                  frag = unquote(m.group(2)) if m.group(2) else None
+                  target = site / path_part.lstrip("/")
+                  if target.is_dir():
+                      target = target / "index.html"
+                  if not target.exists():
+                      errors.append(f"{rel}: broken internal link {m.group(1)}")
+                  elif frag and target.suffix == ".html":
+                      target_text = target.read_text(errors="replace")
+                      if f'id="{frag}"' not in target_text and f'name="{frag}"' not in target_text:
+                          errors.append(f"{rel}: missing anchor #{frag} in {path_part}")
+
+          print(f"Validated {len(html_files)} HTML files, {len(errors)} errors")
+          for err in errors:
+              print(f"ERROR: {err}", file=sys.stderr)
+          sys.exit(1 if errors else 0)
+          PY

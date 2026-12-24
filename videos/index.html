@@ -1,0 +1,119 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Videos - m-messiah</title>
+  <meta name="description" content="Drone footage, videos, and Shorts by Maxim Muzafarov (m-messiah) on YouTube.">
+  <link rel="canonical" href="https://m-messiah.cc/videos/">
+  <link rel="icon" href="/favicon.ico">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="m-messiah">
+  <meta property="og:title" content="Videos - m-messiah">
+  <meta property="og:description" content="Drone footage, videos, and Shorts by Maxim Muzafarov on YouTube.">
+  <meta property="og:url" content="https://m-messiah.cc/videos/">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/css/main.css?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+  <div class="videos-page">
+    <header class="top-nav">
+      <a class="brand" href="/">← m-messiah</a>
+      <nav>
+        <a href="https://www.youtube.com/@m-messiah">YouTube ↗</a>
+        ·
+        <a href="https://www.instagram.com/m_messiah/">Instagram ↗</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="section" id="youtube">
+        <div class="section-head">
+          <h1>Videos</h1>
+        </div>
+        <div class="video-grid">
+          {% for video in site.data.videos %}
+          <div class="video-card" data-yt-id="{{ video.id }}">
+            <a class="video-trigger" href="https://www.youtube.com/watch?v={{ video.id }}" aria-label="Play video on YouTube">
+              <img
+                src="https://i.ytimg.com/vi/{{ video.id }}/maxresdefault.jpg"
+                data-fallbacks="sddefault.jpg,hqdefault.jpg"
+                alt="YouTube video thumbnail"
+                width="1280"
+                height="720"
+                loading="lazy"
+              >
+              <span class="video-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.02-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg>
+              </span>
+            </a>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="section" id="shorts">
+        <div class="section-head">
+          <h2>Shorts</h2>
+        </div>
+        <div class="shorts-grid">
+          {% for short in site.data.shorts %}
+          <div class="video-card short-card" data-yt-id="{{ short.id }}">
+            <a class="video-trigger" href="https://www.youtube.com/shorts/{{ short.id }}" aria-label="Play Short on YouTube">
+              <img
+                src="https://i.ytimg.com/vi/{{ short.id }}/oardefault.jpg"
+                data-fallbacks="hq2.jpg,hqdefault.jpg"
+                alt="YouTube Short thumbnail"
+                width="405"
+                height="720"
+                loading="lazy"
+              >
+              <span class="video-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.02-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg>
+              </span>
+            </a>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll('.video-card[data-yt-id]').forEach(function (card) {
+      var id = card.getAttribute('data-yt-id');
+      var img = card.querySelector('img[data-fallbacks]');
+      if (img) {
+        var fallbacks = img.getAttribute('data-fallbacks').split(',');
+        var tryNext = function () {
+          var next = fallbacks.shift();
+          if (next) img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/' + next;
+        };
+        img.addEventListener('error', tryNext);
+        img.addEventListener('load', function () {
+          if (img.naturalWidth <= 120) tryNext();
+        });
+        if (img.complete && img.naturalWidth <= 120) tryNext();
+      }
+      var trigger = card.querySelector('.video-trigger');
+      if (!trigger) return;
+      trigger.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        var iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+        iframe.title = 'YouTube video player';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.allowFullscreen = true;
+        card.textContent = '';
+        card.appendChild(iframe);
+      });
+    });
+  </script>
+</body>
+</html>
