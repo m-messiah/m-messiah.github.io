@@ -1,58 +1,115 @@
-html,body {
-    color: #555;
-    font-weight: 200;
-    height: 100%;
-    width: 100%;
-    border: 0 !important;
+:root {
+  color-scheme: light dark;
+  --text: #444;
+  --muted: #767676;
+  --link: #555;
+  --link-hover: #111;
+  --bg: #fff;
 }
 
-.page {
-    height: 110vh;
-    width: 100%;
-    margin: 0;
-    padding: 3vh 0;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #ccc;
+    --muted: #9a9a9a;
+    --link: #bbb;
+    --link-hover: #fff;
+    --bg: #111;
+  }
 }
 
-.page2 {
-    background-color: #fff;
-    font-size: 1.75rem;
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  font-weight: 300;
+  line-height: 1.5;
 }
 
-.page2 li {
-    padding-top: 1rem;
-}
-
-.twitter-embed {
-    max-height: 100vh !important;
-}
-
-.header {
-    text-align: center;
-    height: 100vh;
-    line-height: 100vh;
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1rem;
+  position: relative;
 }
 
 .name {
-    font-size: 7rem;
-    font-weight: 400;
-    top:-3vh;
-    position:relative;
-    background-color: #808080;
-    -webkit-background-clip: text;
-       -moz-background-clip: text;
-            background-clip: text;
-    color: transparent;
-    text-shadow: rgba(255,255,255,0.6) 0px 3px 3px;
+  margin: 0;
+  font-size: clamp(3rem, 12vw, 6rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: #808080;
 }
 
+.tagline {
+  margin: 1rem 0 0;
+  font-size: 1.125rem;
+  color: var(--muted);
+}
 
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  font-size: 1.5rem;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.links {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 6rem;
+  font-size: 1.125rem;
+}
+
+.links section { margin-bottom: 3rem; }
+
+.links h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0 0 0.75rem;
+}
+
+.links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.links li { padding: 0.35rem 0; }
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 3rem;
+}
+
+@media (max-width: 34rem) {
+  .two-col { grid-template-columns: 1fr; }
+}
 
 a {
-    color: #777;
+  color: var(--link);
+  text-decoration: none;
 }
 
-a:hover, a:focus {
-    color: #333;
-    font-weight: 400;
-    text-decoration: none;
+a:hover, a:focus-visible {
+  color: var(--link-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 0.9em;
 }
