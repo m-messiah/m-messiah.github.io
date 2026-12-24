@@ -6,8 +6,7 @@ Personal website for Maxim Muzafarov (`m-messiah`), built with Jekyll and hosted
 
 - `index.html` - Minimal landing page (hero + links)
 - `videos/index.html` - YouTube videos and Shorts gallery (driven by `_data/videos.yml` and `_data/shorts.yml`)
-- `blog/` - Archived 2012-2016 Russian blog (`blog/_posts/`, `blog/categories/`, `blog/index.html`)
-- `_layouts/` - Shared Jekyll layouts for the blog
+- `blog/` - Archived 2012-2016 Russian blog (`blog/_posts/`, `blog/_layouts/`, `blog/categories/`, `blog/index.html`)
 - `css/` - Vanilla CSS (`main.css`, `blog.css`, `syntax.css`), light/dark mode aware
 - `.github/workflows/` - PR build & link validation (`pr-check.yml`) and GitHub Pages deployment (`pages.yml`)
 
